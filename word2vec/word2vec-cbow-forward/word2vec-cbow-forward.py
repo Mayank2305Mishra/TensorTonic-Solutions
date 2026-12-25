@@ -8,6 +8,6 @@ def cbow_forward(context_ids: torch.Tensor, target_id: int,
     """
     h = W_in[context_ids].mean(dim=0)
     z = W_out @ h.T
-    loss = - torch.log(F.softmax(z))
-    return loss[target_id]
+    loss = -(F.log_softmax(z, dim = 0))[target_id]
+    return loss
     
