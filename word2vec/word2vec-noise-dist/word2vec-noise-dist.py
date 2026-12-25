@@ -5,6 +5,4 @@ def noise_distribution(counts: torch.Tensor,
     """
     Returns the float64 negative-sampling distribution over the vocabulary.
     """
-    counts = torch.pow(counts, alpha)
-    counts = counts / torch.sum(counts)
-    return counts
+    return torch.pow(counts, alpha)/torch.sum(torch.pow(counts, alpha))
